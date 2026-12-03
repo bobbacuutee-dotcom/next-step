@@ -100,7 +100,7 @@ class CourseController extends Controller
 
     public function edit(Course $course): Response
     {
-        abort_unless($course->user_id === Auth::id() || Auth::user()->isAdmin(), 403);
+        abort_unless($course->user_id === Auth::id(), 403); // || Auth::user()->isAdmin()
 
         return Inertia::render('Courses/Edit', [
             'course' => $course,

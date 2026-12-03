@@ -15,7 +15,7 @@ class LessonController extends Controller
 {
     public function create(Course $course): Response
     {
-        abort_unless($course->user_id === Auth::id() || Auth::user()->isAdmin(), 403);
+        abort_unless($course->user_id === Auth::id(), 403); // || Auth::user()->isAdmin()
 
         return Inertia::render('Lessons/Create', [
             'course' => $course,
@@ -38,7 +38,7 @@ class LessonController extends Controller
 
     public function edit(Course $course, Lesson $lesson): Response
     {
-        abort_unless(($course->user_id === Auth::id() || Auth::user()->isAdmin()) && $lesson->course_id === $course->id, 403);
+        abort_unless(($course->user_id === Auth::id()) && $lesson->course_id === $course->id, 403); // || Auth::user()->isAdmin() 
 
         return Inertia::render('Lessons/Edit', [
             'course' => $course,

@@ -15,7 +15,7 @@ defineProps({
             <div class="flex items-center justify-between">
                 <h2 class="text-xl font-semibold leading-tight text-gray-800">Kursus yang Saya Ajar</h2>
                 <Link :href="route('courses.create')" class="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
-                    + Buat Kursus
+                    Buat Kursus
                 </Link>
             </div>
         </template>
@@ -39,7 +39,7 @@ defineProps({
                         <div class="mt-5 flex flex-wrap gap-2 border-t pt-4 text-xs">
                             <Link :href="route('courses.show', course.id)" class="rounded bg-indigo-50 px-3 py-1.5 font-medium text-indigo-700 hover:bg-indigo-100">Kelola</Link>
                             <Link :href="route('attendance.report', course.id)" class="rounded bg-emerald-50 px-3 py-1.5 font-medium text-emerald-700 hover:bg-emerald-100">Absensi</Link>
-                            <Link :href="route('performance.course', course.id)" class="rounded bg-purple-50 px-3 py-1.5 font-medium text-purple-700 hover:bg-purple-100">Performa</Link>
+                            <Link :href="route('performance.course', course.id)" class="rounded bg-purple-50 px-3 py-1.5 font-medium text-purple-700 hover:bg-purple-100">Statistik</Link>
                         </div>
                     </div>
                 </div>

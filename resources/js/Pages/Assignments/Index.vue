@@ -25,7 +25,7 @@ const canCreateAssignment = computed(() => role.value === 'teacher' || role.valu
                         Tugas Saya
                     </Link>
                     <Link v-if="canCreateAssignment" :href="route('assignments.create')" class="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
-                        + Buat Tugas
+                        Buat Tugas
                     </Link>
                 </div>
             </div>

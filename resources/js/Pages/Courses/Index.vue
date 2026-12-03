@@ -30,7 +30,7 @@ const enroll = (courseId) => {
                     :href="route('courses.create')"
                     class="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-700"
                 >
-                    + Buat Kursus
+                    Buat Kursus
                 </Link>
             </div>
         </template>

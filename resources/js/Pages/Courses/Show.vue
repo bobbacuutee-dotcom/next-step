@@ -14,6 +14,7 @@ const page = usePage();
 const role = computed(() => page.props.auth?.user?.role ?? 'student');
 const isStudent = computed(() => role.value === 'student');
 const isTeacher = computed(() => role.value === 'teacher');
+const isAdmin = computed(() => role.value === 'admin');
 
 const enroll = () => {
     router.post(route('courses.enroll', props.course.id));
@@ -49,7 +50,7 @@ const deleteLesson = (lessonId) => {
                     <p class="mt-1 text-sm text-gray-500">Pengajar: {{ course.teacher?.name }}</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
-                    <template v-if="isOwner">
+                    <template v-if="isTeacher">
                         <Link :href="route('courses.edit', course.id)" class="rounded-xl bg-gray-100 px-3.5 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200">
                             Edit Kursus
                         </Link>
@@ -60,7 +61,21 @@ const deleteLesson = (lessonId) => {
                             Absensi
                         </Link>
                         <Link v-if="isTeacher" :href="route('performance.course', course.id)" class="rounded-xl bg-purple-50 px-3.5 py-2 text-sm font-medium text-purple-700 hover:bg-purple-100">
-                            Performa Kelas
+                            Statistik Kelas
+                        </Link>
+                        <button @click="deleteCourse" class="rounded-xl bg-red-50 px-3.5 py-2 text-sm font-medium text-red-700 hover:bg-red-100">
+                            Hapus
+                        </button>
+                    </template>
+                    <template v-if="isAdmin">
+                        <Link :href="route('courses.students', course.id)" class="rounded-xl bg-blue-50 px-3.5 py-2 text-sm font-medium text-blue-700 hover:bg-blue-100">
+                            Peserta ({{ course.students.length }})
+                        </Link>
+                        <Link :href="route('attendance.report', course.id)" class="rounded-xl bg-emerald-50 px-3.5 py-2 text-sm font-medium text-emerald-700 hover:bg-emerald-100">
+                            Absensi
+                        </Link>
+                        <Link v-if="isTeacher" :href="route('performance.course', course.id)" class="rounded-xl bg-purple-50 px-3.5 py-2 text-sm font-medium text-purple-700 hover:bg-purple-100">
+                            Statistik Kelas
                         </Link>
                         <button @click="deleteCourse" class="rounded-xl bg-red-50 px-3.5 py-2 text-sm font-medium text-red-700 hover:bg-red-100">
                             Hapus
@@ -90,11 +105,11 @@ const deleteLesson = (lessonId) => {
                     <div class="mb-4 flex items-center justify-between">
                         <h3 class="text-lg font-semibold text-gray-800">Materi Pembelajaran ({{ course.lessons.length }})</h3>
                         <Link
-                            v-if="isOwner"
+                            v-if="isTeacher"
                             :href="route('courses.lessons.create', course.id)"
                             class="rounded bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-700"
                         >
-                            + Tambah Materi
+                            Tambah Materi
                         </Link>
                     </div>
                     <div v-if="course.lessons.length === 0" class="text-sm text-gray-500">Belum ada materi.</div>
@@ -114,8 +129,12 @@ const deleteLesson = (lessonId) => {
                                         Tonton Video &rarr;
                                     </a>
                                 </div>
-                                <div v-if="isOwner" class="flex shrink-0 gap-2">
+                                <div v-if="isTeacher" class="flex shrink-0 gap-2">
                                     <Link :href="route('courses.lessons.edit', [course.id, lesson.id])" class="text-xs font-medium text-indigo-600 hover:underline">Edit</Link>
+                                    <button @click="deleteLesson(lesson.id)" class="text-xs font-medium text-red-600 hover:underline">Hapus</button>
+                                </div>
+                                <div v-if="isAdmin" class="flex shrink-0 gap-2">
+                                    <!-- <Link :href="route('courses.lessons.edit', [course.id, lesson.id])" class="text-xs font-medium text-indigo-600 hover:underline">Edit</Link> -->
                                     <button @click="deleteLesson(lesson.id)" class="text-xs font-medium text-red-600 hover:underline">Hapus</button>
                                 </div>
                             </div>
@@ -134,7 +153,7 @@ const deleteLesson = (lessonId) => {
                                 :href="route('quizzes.create', { course_id: course.id })"
                                 class="rounded bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-700"
                             >
-                                + Buat Kuis
+                                Buat Kuis
                             </Link>
                         </div>
                         <div v-if="course.quizzes.length === 0" class="text-sm text-gray-500">Belum ada kuis.</div>
@@ -163,7 +182,7 @@ const deleteLesson = (lessonId) => {
                                 :href="route('assignments.create', { course_id: course.id })"
                                 class="rounded bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-700"
                             >
-                                + Buat Tugas
+                                Buat Tugas
                             </Link>
                         </div>
                         <div v-if="course.assignments.length === 0" class="text-sm text-gray-500">Belum ada tugas.</div>

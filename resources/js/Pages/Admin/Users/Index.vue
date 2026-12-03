@@ -54,7 +54,7 @@ const roleLabel = (userRole) => {
                     :href="route('admin.users.create')"
                     class="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-700"
                 >
-                    + Tambah Pengguna
+                    Tambah Pengguna
                 </Link>
             </div>
         </template>

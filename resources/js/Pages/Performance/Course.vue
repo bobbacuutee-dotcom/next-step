@@ -14,7 +14,7 @@ defineProps({
     <AuthenticatedLayout>
         <template #header>
             <div class="flex items-center justify-between">
-                <h2 class="text-xl font-semibold leading-tight text-gray-800">Performa Kelas: {{ course.title }}</h2>
+                <h2 class="text-xl font-semibold leading-tight text-gray-800">Statistik Kelas: {{ course.title }}</h2>
                 <Link :href="route('courses.show', course.id)" class="text-sm text-indigo-600 hover:underline">&larr; Kembali ke Kursus</Link>
             </div>
         </template>

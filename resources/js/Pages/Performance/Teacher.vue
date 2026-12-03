@@ -8,11 +8,11 @@ defineProps({
 </script>
 
 <template>
-    <Head title="Performa Kelas" />
+    <Head title="Statistik Kelas" />
 
     <AuthenticatedLayout>
         <template #header>
-            <h2 class="text-xl font-semibold leading-tight text-gray-800">Performa Kelas (Pengajar)</h2>
+            <h2 class="text-xl font-semibold leading-tight text-gray-800">Statistik Kelas (Pengajar)</h2>
         </template>
 
         <div class="py-8">
@@ -47,7 +47,7 @@ defineProps({
                                 :href="route('performance.course', course.id)"
                                 class="inline-flex w-full items-center justify-center rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-700"
                             >
-                                Lihat Performa Siswa &rarr;
+                                Lihat Statistik Siswa
                             </Link>
                         </div>
                     </div>

@@ -36,20 +36,20 @@ const isStudent = computed(() => role.value === 'student');
                     </p>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                    <Link
+                    <!-- <Link
                         v-if="isAdmin"
                         :href="route('admin.users.index')"
                         class="rounded-xl bg-gray-800 px-4 py-2 text-sm font-medium text-white transition hover:bg-gray-700"
                     >
                         Kelola Pengguna
-                    </Link>
-                    <Link
-                        v-if="isTeacher || isAdmin"
+                    </Link> -->
+                    <!-- <Link
+                        v-if="isTeacher"
                         :href="route('courses.create')"
                         class="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-700"
                     >
-                        + Buat Kursus
-                    </Link>
+                        Buat Kursus
+                    </Link> -->
                     <Link
                         v-if="isStudent"
                         :href="route('courses.index')"
@@ -140,7 +140,7 @@ const isStudent = computed(() => role.value === 'student');
                             :href="isTeacher ? route('courses.my') : (isAdmin ? route('admin.courses.index') : route('courses.index'))"
                             class="text-sm font-medium text-indigo-600 hover:underline"
                         >
-                            Lihat Semua &rarr;
+                            Lihat Semua
                         </Link>
                     </div>
 
@@ -161,7 +161,7 @@ const isStudent = computed(() => role.value === 'student');
                             <div class="mt-4 flex items-center justify-between text-xs text-gray-500">
                                 <span>Pengajar: {{ course.teacher?.name }} ({{ course.lessons_count }} materi)</span>
                                 <Link :href="route('courses.show', course.id)" class="rounded-lg bg-indigo-50 px-3 py-1.5 font-medium text-indigo-600 hover:bg-indigo-100">
-                                    Buka Kursus
+                                Buka Kursus
                                 </Link>
                             </div>
                         </div>

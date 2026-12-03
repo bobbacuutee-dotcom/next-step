@@ -36,12 +36,12 @@ const deleteCourse = (course) => {
                     <h2 class="text-xl font-semibold leading-tight text-gray-800">Kelola Semua Kursus</h2>
                     <p class="mt-1 text-sm text-gray-500">Pantau dan kelola seluruh kursus yang ada di platform.</p>
                 </div>
-                <Link
+                <!-- <Link
                     :href="route('courses.create')"
                     class="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-700"
                 >
                     + Buat Kursus
-                </Link>
+                </Link> -->
             </div>
         </template>
 
@@ -52,7 +52,7 @@ const deleteCourse = (course) => {
                         <input
                             v-model="search"
                             type="text"
-                            placeholder="Cari judul kursus..."
+                            placeholder="Cari judul kursus"
                             class="w-full rounded-xl border-gray-300 text-sm shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:w-80"
                         />
                         <button
@@ -128,12 +128,12 @@ const deleteCourse = (course) => {
                                             >
                                                 Detail
                                             </Link>
-                                            <Link
+                                            <!-- <Link
                                                 :href="route('courses.edit', course.id)"
                                                 class="rounded-xl bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
                                             >
                                                 Edit
-                                            </Link>
+                                            </Link> -->
                                             <button
                                                 @click="deleteCourse(course)"
                                                 class="rounded-xl bg-red-50 px-3 py-1.5 text-xs font-medium text-red-700 hover:bg-red-100"

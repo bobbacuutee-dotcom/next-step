@@ -75,7 +75,7 @@ const roleBadgeClass = computed(() => {
                                         Absensi
                                     </NavLink>
                                     <NavLink :href="route('performance.teacher')" :active="route().current('performance.*')">
-                                        Performa
+                                        Statistik
                                     </NavLink>
                                 </template>
 
@@ -97,7 +97,7 @@ const roleBadgeClass = computed(() => {
                                         Absensi
                                     </NavLink>
                                     <NavLink :href="route('performance.student')" :active="route().current('performance.*')">
-                                        Performa
+                                        Statistik
                                     </NavLink>
                                 </template>
                             </div>
@@ -168,7 +168,7 @@ const roleBadgeClass = computed(() => {
                             <ResponsiveNavLink :href="route('quizzes.index')" :active="route().current('quizzes.*')">Kuis</ResponsiveNavLink>
                             <ResponsiveNavLink :href="route('assignments.index')" :active="route().current('assignments.*')">Tugas</ResponsiveNavLink>
                             <ResponsiveNavLink :href="route('attendances.index')" :active="route().current('attendances.*')">Absensi</ResponsiveNavLink>
-                            <ResponsiveNavLink :href="route('performance.teacher')" :active="route().current('performance.*')">Performa</ResponsiveNavLink>
+                            <ResponsiveNavLink :href="route('performance.teacher')" :active="route().current('performance.*')">Statistik</ResponsiveNavLink>
                         </template>
 
                         <template v-else-if="isStudent">
@@ -177,7 +177,7 @@ const roleBadgeClass = computed(() => {
                             <ResponsiveNavLink :href="route('quizzes.index')" :active="route().current('quizzes.*')">Kuis</ResponsiveNavLink>
                             <ResponsiveNavLink :href="route('assignments.my')" :active="route().current('assignments.*')">Tugas</ResponsiveNavLink>
                             <ResponsiveNavLink :href="route('attendance.my')" :active="route().current('attendance.*')">Absensi</ResponsiveNavLink>
-                            <ResponsiveNavLink :href="route('performance.student')" :active="route().current('performance.*')">Performa</ResponsiveNavLink>
+                            <ResponsiveNavLink :href="route('performance.student')" :active="route().current('performance.*')">Statistik</ResponsiveNavLink>
                         </template>
                     </div>
 

@@ -15,7 +15,7 @@ defineProps({
 
     <AuthenticatedLayout>
         <template #header>
-            <h2 class="text-xl font-semibold leading-tight text-gray-800">Grafik & Ringkasan Performa</h2>
+            <h2 class="text-xl font-semibold leading-tight text-gray-800">Grafik & Ringkasan Statistik</h2>
         </template>
 
         <div class="py-8">
@@ -41,7 +41,7 @@ defineProps({
 
                 <!-- Per-Course Progress Bars -->
                 <div class="rounded-2xl bg-white p-6 shadow-sm">
-                    <h3 class="mb-4 text-lg font-semibold text-gray-800">Performa per Kursus</h3>
+                    <h3 class="mb-4 text-lg font-semibold text-gray-800">Statistik per Kursus</h3>
                     <div v-if="courseBreakdown.length === 0" class="text-sm text-gray-500">Belum ada kursus yang diikuti.</div>
                     <div v-else class="space-y-6">
                         <div v-for="course in courseBreakdown" :key="course.id" class="rounded-lg border border-gray-200 p-4">
