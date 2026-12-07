@@ -8,6 +8,14 @@ const props = defineProps({
     isOwner: Boolean,
     isEnrolled: Boolean,
     attempts: Array,
+    canAttempt: {
+        type: Boolean,
+        default: true,
+    },
+    remainingAttempts: {
+        type: Number,
+        default: null,
+    },
 });
 
 const page = usePage();
@@ -46,12 +54,18 @@ const deleteQuestion = (questionId) => {
                         <button @click="deleteQuiz" class="rounded-xl bg-red-50 px-3.5 py-2 text-sm font-medium text-red-700 hover:bg-red-100">Hapus</button>
                     </template>
                     <button
-                        v-if="isStudent && isEnrolled && quiz.questions.length > 0"
+                        v-if="isStudent && isEnrolled && quiz.questions.length > 0 && canAttempt"
                         @click="startQuiz"
                         class="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
                     >
                         Mulai Kuis
                     </button>
+                    <span
+                        v-else-if="isStudent && isEnrolled && !canAttempt"
+                        class="rounded-full bg-red-100 px-3 py-1.5 text-xs font-medium text-red-700"
+                    >
+                        Batas Percobaan Tercapai
+                    </span>
                 </div>
             </div>
         </template>

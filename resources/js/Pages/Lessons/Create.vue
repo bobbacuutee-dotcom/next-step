@@ -14,6 +14,7 @@ const form = useForm({
     title: '',
     content: '',
     video_url: '',
+    attachment: null,
 });
 
 const submit = () => {
@@ -55,6 +56,18 @@ const submit = () => {
                             <InputLabel for="video_url" value="URL Video (Opsional)" />
                             <TextInput id="video_url" v-model="form.video_url" type="url" class="mt-1 block w-full" placeholder="https://..." />
                             <InputError :message="form.errors.video_url" class="mt-2" />
+                        </div>
+
+                        <div>
+                            <InputLabel for="attachment" value="Lampiran Modul (PDF, PPT, DOC, ZIP - Maks 10MB, Opsional)" />
+                            <input
+                                id="attachment"
+                                type="file"
+                                accept=".pdf,.ppt,.pptx,.doc,.docx,.zip"
+                                @input="form.attachment = $event.target.files[0]"
+                                class="mt-1 block w-full text-sm text-gray-500"
+                            />
+                            <InputError :message="form.errors.attachment" class="mt-2" />
                         </div>
 
                         <div class="flex items-center justify-end gap-3 pt-2">

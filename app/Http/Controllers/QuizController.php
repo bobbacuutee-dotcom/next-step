@@ -84,11 +84,21 @@ class QuizController extends Controller
                 ->get()
             : collect();
 
+        $remainingAttempts = $quiz->max_attempts !== null
+            ? max(0, $quiz->max_attempts - $attempts->count())
+            : null;
+
+        $canAttempt = $user->isStudent()
+            && $isEnrolled
+            && ($quiz->max_attempts === null || $attempts->count() < $quiz->max_attempts);
+
         return Inertia::render('Quizzes/Show', [
             'quiz' => $quiz,
             'isOwner' => $isOwner,
             'isEnrolled' => $isEnrolled,
             'attempts' => $attempts,
+            'canAttempt' => $canAttempt,
+            'remainingAttempts' => $remainingAttempts,
         ]);
     }
 
@@ -131,6 +141,15 @@ class QuizController extends Controller
             $user->isStudent() && $user->enrollments()->where('course_id', $quiz->course_id)->exists(),
             403
         );
+
+        if ($quiz->max_attempts !== null) {
+            $submittedCount = $quiz->attempts()
+                ->where('user_id', $user->id)
+                ->whereNotNull('submitted_at')
+                ->count();
+
+            abort_if($submittedCount >= $quiz->max_attempts, 403, 'Batas percobaan kuis telah tercapai.');
+        }
         $quiz->load(['course', 'questions']);
         $quiz->questions->makeHidden('correct_option');
 

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\CourseController as AdminCourseController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\CourseController;
@@ -70,6 +71,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         $enrolledIds = $user->enrollments()->pluck('course_id');
 
+        $upcomingAssignments = Assignment::with('course:id,title')
+            ->whereIn('course_id', $enrolledIds)
+            ->whereDoesntHave('submissions', fn ($q) => $q->where('user_id', $user->id))
+            ->where('deadline', '>=', now())
+            ->orderBy('deadline')
+            ->take(5)
+            ->get(['id', 'course_id', 'title', 'deadline']);
+
         return Inertia::render('Dashboard', [
             'stats' => [
                 'total_courses' => Course::count(),
@@ -84,6 +93,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 ->latest()
                 ->take(4)
                 ->get(),
+            'upcomingAssignments' => $upcomingAssignments,
         ]);
     })->name('dashboard');
 
@@ -117,6 +127,21 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('courses', [CourseController::class, 'index'])->name('courses.index');
     Route::get('courses/{course}', [CourseController::class, 'show'])->name('courses.show');
+
+    // Lesson completion & discussions + Course announcements
+    Route::middleware('role:student')->group(function () {
+        Route::post('courses/{course}/lessons/{lesson}/complete', [LessonController::class, 'toggleComplete'])->name('courses.lessons.complete');
+    });
+
+    Route::middleware('role:teacher,student')->group(function () {
+        Route::post('courses/{course}/lessons/{lesson}/comments', [LessonController::class, 'storeComment'])->name('courses.lessons.comments.store');
+        Route::delete('courses/{course}/lessons/{lesson}/comments/{comment}', [LessonController::class, 'destroyComment'])->name('courses.lessons.comments.destroy');
+    });
+
+    Route::middleware('role:teacher')->group(function () {
+        Route::post('courses/{course}/announcements', [AnnouncementController::class, 'store'])->name('courses.announcements.store');
+        Route::delete('courses/{course}/announcements/{announcement}', [AnnouncementController::class, 'destroy'])->name('courses.announcements.destroy');
+    });
 
     // ==========================================
     // 2. ENROLLMENTS (Pendaftaran Kelas)
@@ -184,6 +209,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware('role:teacher,admin')->group(function () {
         Route::post('courses/{course}/attendance', [AttendanceController::class, 'markAttendance'])->name('attendance.mark');
         Route::get('courses/{course}/attendance-report', [AttendanceController::class, 'courseReport'])->name('attendance.report');
+        Route::get('courses/{course}/attendance-export', [AttendanceController::class, 'export'])->name('attendance.export');
     });
 
     Route::middleware('role:student')->group(function () {
@@ -202,6 +228,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::middleware('role:teacher')->group(function () {
         Route::get('performance/teacher', [PerformanceController::class, 'teacherPerformance'])->name('performance.teacher');
         Route::get('performance/course/{course}', [PerformanceController::class, 'coursePerformance'])->name('performance.course');
+        Route::get('performance/course/{course}/export', [PerformanceController::class, 'exportCourse'])->name('performance.course.export');
     });
 });
 

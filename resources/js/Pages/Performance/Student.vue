@@ -1,13 +1,21 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+import BarChart from '@/Components/BarChart.vue';
 import { Head } from '@inertiajs/vue3';
+import { computed } from 'vue';
 
-defineProps({
+const props = defineProps({
     summary: Object,
     courseBreakdown: Array,
     recentQuizAttempts: Array,
     recentSubmissions: Array,
 });
+
+const summaryChartItems = computed(() => [
+    { label: 'Rata-rata Kuis', value: props.summary?.quiz_avg ?? 0, color: 'bg-indigo-500' },
+    { label: 'Rata-rata Tugas', value: props.summary?.assignment_avg ?? 0, color: 'bg-amber-500' },
+    { label: 'Tingkat Kehadiran', value: props.summary?.attendance_rate ?? 0, color: 'bg-emerald-500' },
+]);
 </script>
 
 <template>

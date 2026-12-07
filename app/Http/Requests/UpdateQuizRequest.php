@@ -25,8 +25,9 @@ class UpdateQuizRequest extends FormRequest
         return [
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string'],
-            'duration' => ['required', 'integer', 'min:1'], 
+            'duration' => ['required', 'integer', 'min:1'],
             'passing_score' => ['required', 'integer', 'min:0', 'max:100'],
+            'max_attempts' => ['nullable', 'integer', 'min:1', 'max:100'],
         ];
     }
 }

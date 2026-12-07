@@ -25,7 +25,8 @@ class StoreLessonRequest extends FormRequest
         return [
             'title' => ['required', 'string', 'max:255'],
             'content' => ['required', 'string'],
-            'video_url' => ['nullable', 'url'], 
+            'video_url' => ['nullable', 'url'],
+            'attachment' => ['nullable', 'file', 'mimes:pdf,ppt,pptx,doc,docx,zip', 'max:10240'],
         ];
     }
 }

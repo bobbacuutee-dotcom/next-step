@@ -55,4 +55,9 @@ class Course extends Model
     {
         return $this->hasMany(Attendance::class);
     }
+
+    public function announcements(): HasMany
+    {
+        return $this->hasMany(Announcement::class)->latest();
+    }
 }

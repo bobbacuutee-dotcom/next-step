@@ -159,4 +159,35 @@ class AttendanceController extends Controller
             'summary' => $summary,
         ]);
     }
+
+    public function export(Course $course)
+    {
+        abort_unless($course->user_id === Auth::id() || Auth::user()->isAdmin(), 403);
+
+        $rows = $course->attendances()
+            ->with('user:id,name,email')
+            ->latest('date')
+            ->get();
+
+        $filename = 'absensi-kursus-' . $course->id . '.csv';
+
+        return response()->streamDownload(function () use ($rows) {
+            $handle = fopen('php://output', 'w');
+            fputcsv($handle, ['Tanggal', 'Nama Siswa', 'Email', 'Status', 'Catatan']);
+
+            foreach ($rows as $row) {
+                fputcsv($handle, [
+                    $row->date?->format('Y-m-d') ?? $row->date,
+                    $row->user?->name ?? '-',
+                    $row->user?->email ?? '-',
+                    $row->status,
+                    $row->note ?? '',
+                ]);
+            }
+
+            fclose($handle);
+        }, $filename, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
+    }
 }

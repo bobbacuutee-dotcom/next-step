@@ -1,11 +1,29 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
+import BarChart from '@/Components/BarChart.vue';
 import { Head, Link } from '@inertiajs/vue3';
+import { computed } from 'vue';
 
-defineProps({
+const props = defineProps({
     course: Object,
     studentMetrics: Array,
 });
+
+const quizChartItems = computed(() =>
+    (props.studentMetrics ?? []).map((s) => ({
+        label: s.name,
+        value: s.quiz_avg ?? 0,
+        color: 'bg-indigo-500',
+    }))
+);
+
+const attendanceChartItems = computed(() =>
+    (props.studentMetrics ?? []).map((s) => ({
+        label: s.name,
+        value: s.attendance_rate ?? 0,
+        color: 'bg-emerald-500',
+    }))
+);
 </script>
 
 <template>
@@ -13,9 +31,17 @@ defineProps({
 
     <AuthenticatedLayout>
         <template #header>
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-4">
                 <h2 class="text-xl font-semibold leading-tight text-gray-800">Statistik Kelas: {{ course.title }}</h2>
-                <Link :href="route('courses.show', course.id)" class="text-sm text-indigo-600 hover:underline">&larr; Kembali ke Kursus</Link>
+                <div class="flex items-center gap-3">
+                    <a
+                        :href="route('performance.course.export', course.id)"
+                        class="rounded-xl bg-emerald-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-emerald-700"
+                    >
+                        Export CSV
+                    </a>
+                    <Link :href="route('courses.show', course.id)" class="text-sm text-indigo-600 hover:underline">&larr; Kembali ke Kursus</Link>
+                </div>
             </div>
         </template>
 

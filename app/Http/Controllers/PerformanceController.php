@@ -140,4 +140,60 @@ class PerformanceController extends Controller
             'studentMetrics' => $studentMetrics,
         ]);
     }
+
+    public function exportCourse(Course $course)
+    {
+        abort_unless($course->user_id === Auth::id(), 403);
+
+        $course->load(['students', 'quizzes.attempts', 'assignments.submissions', 'attendances']);
+
+        $studentMetrics = $course->students->map(function ($student) use ($course) {
+            $attempts = $course->quizzes->flatMap->attempts->where('user_id', $student->id)->whereNotNull('submitted_at');
+            $quizAvg = $attempts->count() > 0
+                ? round($attempts->avg(fn ($a) => $a->total_score > 0 ? ($a->score / $a->total_score) * 100 : 0), 1)
+                : '-';
+
+            $submissions = $course->assignments->flatMap->submissions->where('user_id', $student->id)->whereNotNull('score');
+            $assignAvg = $submissions->count() > 0
+                ? round($submissions->avg(function ($s) use ($course) {
+                    $assignment = $course->assignments->firstWhere('id', $s->assignment_id);
+                    return ($assignment && $assignment->max_score > 0) ? ($s->score / $assignment->max_score) * 100 : 0;
+                }), 1)
+                : '-';
+
+            $studentAtt = $course->attendances->where('user_id', $student->id);
+            $totalAtt = $studentAtt->count();
+            $presentAtt = $studentAtt->whereIn('status', ['present', 'late'])->count();
+            $attRate = $totalAtt > 0 ? round(($presentAtt / $totalAtt) * 100, 1) . '%' : '-';
+
+            return [
+                'name' => $student->name,
+                'email' => $student->email,
+                'quiz_avg' => $quizAvg,
+                'assignment_avg' => $assignAvg,
+                'attendance_rate' => $attRate,
+            ];
+        });
+
+        $filename = 'performa-kursus-' . $course->id . '.csv';
+
+        return response()->streamDownload(function () use ($studentMetrics) {
+            $handle = fopen('php://output', 'w');
+            fputcsv($handle, ['Nama Siswa', 'Email', 'Rata-rata Kuis (%)', 'Rata-rata Tugas (%)', 'Kehadiran (%)']);
+
+            foreach ($studentMetrics as $row) {
+                fputcsv($handle, [
+                    $row['name'],
+                    $row['email'],
+                    $row['quiz_avg'],
+                    $row['assignment_avg'],
+                    $row['attendance_rate'],
+                ]);
+            }
+
+            fclose($handle);
+        }, $filename, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+        ]);
+    }
 }

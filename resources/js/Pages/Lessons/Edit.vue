@@ -12,13 +12,15 @@ const props = defineProps({
 });
 
 const form = useForm({
+    _method: 'put',
     title: props.lesson.title,
     content: props.lesson.content,
     video_url: props.lesson.video_url ?? '',
+    attachment: null,
 });
 
 const submit = () => {
-    form.put(route('courses.lessons.update', [props.course.id, props.lesson.id]));
+    form.post(route('courses.lessons.update', [props.course.id, props.lesson.id]));
 };
 </script>
 
@@ -56,6 +58,18 @@ const submit = () => {
                             <InputLabel for="video_url" value="URL Video (Opsional)" />
                             <TextInput id="video_url" v-model="form.video_url" type="url" class="mt-1 block w-full" />
                             <InputError :message="form.errors.video_url" class="mt-2" />
+                        </div>
+
+                        <div>
+                            <InputLabel for="attachment" value="Ganti Lampiran Modul (PDF, PPT, DOC, ZIP - Opsional)" />
+                            <input
+                                id="attachment"
+                                type="file"
+                                accept=".pdf,.ppt,.pptx,.doc,.docx,.zip"
+                                @input="form.attachment = $event.target.files[0]"
+                                class="mt-1 block w-full text-sm text-gray-500"
+                            />
+                            <InputError :message="form.errors.attachment" class="mt-2" />
                         </div>
 
                         <div class="flex items-center justify-end gap-3 pt-2">

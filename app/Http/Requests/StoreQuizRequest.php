@@ -28,6 +28,7 @@ class StoreQuizRequest extends FormRequest
             'description' => ['nullable', 'string'],
             'duration' => ['required', 'integer', 'min:1'],
             'passing_score' => ['required', 'integer', 'min:0', 'max:100'],
+            'max_attempts' => ['nullable', 'integer', 'min:1', 'max:100'],
         ];
     }
 }

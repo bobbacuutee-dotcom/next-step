@@ -63,7 +63,8 @@ class CourseController extends Controller
 
         $course->load([
             'teacher',
-            'lessons',
+            'lessons.comments.user:id,name,role',
+            'announcements.user:id,name',
             'quizzes' => function ($query) {
                 $query->withCount('questions');
             },
@@ -90,11 +91,25 @@ class CourseController extends Controller
                 ->map(fn ($attempts) => $attempts->first())
             : collect();
 
+        $completedLessonIds = $user->isStudent()
+            ? $user->lessonCompletions()
+                ->whereIn('lesson_id', $course->lessons->pluck('id'))
+                ->pluck('lesson_id')
+                ->all()
+            : [];
+
+        $totalLessons = $course->lessons->count();
+        $progressPercentage = ($user->isStudent() && $totalLessons > 0)
+            ? (int) round((count($completedLessonIds) / $totalLessons) * 100)
+            : 0;
+
         return Inertia::render('Courses/Show', [
             'course' => $course,
             'isEnrolled' => $isEnrolled,
             'isOwner' => $course->user_id === $user->id || $user->isAdmin(),
             'quizAttempts' => $quizAttempts,
+            'completedLessonIds' => $completedLessonIds,
+            'progressPercentage' => $progressPercentage,
         ]);
     }
 

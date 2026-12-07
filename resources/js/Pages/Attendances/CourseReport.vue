@@ -87,7 +87,13 @@ const statusLabel = (status) => {
         <template #header>
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <h2 class="text-xl font-semibold leading-tight text-gray-800">Absensi: {{ course.title }}</h2>
-                <div class="flex items-center gap-3">
+                <div class="flex flex-wrap items-center gap-3">
+                    <a
+                        :href="route('attendance.export', course.id)"
+                        class="rounded-xl bg-emerald-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-emerald-700"
+                    >
+                        Export CSV
+                    </a>
                     <Link :href="route('attendances.index')" class="rounded-xl bg-gray-100 px-3.5 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200">
                         Daftar Absensi
                     </Link>
