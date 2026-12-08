@@ -43,7 +43,7 @@ const dropCourse = (courseId) => {
                         </div>
                         <div class="mt-5 flex items-center justify-between border-t pt-4">
                             <Link :href="route('courses.show', course.id)" class="text-sm font-medium text-indigo-600 hover:underline">
-                                Masuk Kelas &rarr;
+                                Masuk Kelas
                             </Link>
                             <button @click="dropCourse(course.id)" class="text-xs text-red-600 hover:underline">Keluar</button>
                         </div>

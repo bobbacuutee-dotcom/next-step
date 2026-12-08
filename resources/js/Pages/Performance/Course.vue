@@ -40,7 +40,7 @@ const attendanceChartItems = computed(() =>
                     >
                         Export CSV
                     </a>
-                    <Link :href="route('courses.show', course.id)" class="text-sm text-indigo-600 hover:underline">&larr; Kembali ke Kursus</Link>
+                    <Link :href="route('courses.show', course.id)" class="text-sm text-indigo-600 hover:underline">Kembali ke Kursus</Link>
                 </div>
             </div>
         </template>

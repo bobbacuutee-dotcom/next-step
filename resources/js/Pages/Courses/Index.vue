@@ -40,7 +40,7 @@ const enroll = (courseId) => {
                     :href="route('courses.create')"
                     class="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-2xs transition hover:bg-indigo-700"
                 >
-                    + Buat Kursus
+                    Buat Kursus
                 </Link>
             </div>
         </template>
@@ -79,7 +79,7 @@ const enroll = (courseId) => {
                         </div>
                         <div class="flex items-center justify-between border-t border-slate-100 bg-slate-50/70 px-5 py-3">
                             <Link :href="route('courses.show', course.id)" class="text-sm font-semibold text-indigo-600 hover:underline">
-                                Detail Kursus &rarr;
+                                Detail Kursus
                             </Link>
                             <template v-if="isStudent">
                                 <button

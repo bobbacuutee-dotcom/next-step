@@ -94,7 +94,7 @@ const dashboardChartItems = computed(() => {
                                 :href="route('courses.create')"
                                 class="rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-indigo-700 shadow-sm transition hover:bg-indigo-50"
                             >
-                                + Buat Kursus Baru
+                                Buat Kursus Baru
                             </Link>
                             <Link
                                 v-if="isStudent"
@@ -250,7 +250,7 @@ const dashboardChartItems = computed(() => {
                     <div class="mb-3 flex items-center justify-between">
                         <h3 class="text-sm font-semibold text-amber-900 sm:text-base">Pengingat Deadline Tugas Mendatang</h3>
                         <Link :href="route('assignments.my')" class="text-xs font-semibold text-amber-800 hover:underline">
-                            Lihat Semua Tugas &rarr;
+                            Lihat Semua Tugas
                         </Link>
                     </div>
                     <div class="space-y-2">
@@ -276,11 +276,11 @@ const dashboardChartItems = computed(() => {
                 </div>
 
                 <!-- Grafik Ringkasan -->
-                <BarChart
+                <!-- <BarChart
                     title="Grafik Ringkasan Aktivitas"
                     subtitle="Visualisasi statistik utama pada akun Anda"
                     :items="dashboardChartItems"
-                />
+                /> -->
 
                 <!-- Eduport-style Course Cards -->
                 <div class="rounded-2xl border border-slate-200/70 bg-white p-4 shadow-2xs sm:p-6">
@@ -295,7 +295,7 @@ const dashboardChartItems = computed(() => {
                             :href="isTeacher ? route('courses.my') : (isAdmin ? route('admin.courses.index') : route('courses.index'))"
                             class="rounded-xl bg-indigo-50 px-3.5 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
                         >
-                            Lihat Semua &rarr;
+                            Lihat Semua
                         </Link>
                     </div>
 
@@ -328,7 +328,7 @@ const dashboardChartItems = computed(() => {
                                     <span class="max-w-[100px] truncate font-medium text-slate-600">{{ course.teacher?.name }}</span>
                                 </div>
                                 <Link :href="route('courses.show', course.id)" class="font-semibold text-indigo-600 hover:underline">
-                                    Buka &rarr;
+                                    Buka
                                 </Link>
                             </div>
                         </div>

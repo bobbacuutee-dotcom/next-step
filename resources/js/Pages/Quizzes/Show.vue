@@ -106,7 +106,7 @@ const deleteQuestion = (questionId) => {
                     <div class="mb-4 flex items-center justify-between">
                         <h3 class="text-lg font-semibold text-gray-800">Daftar Soal ({{ quiz.questions.length }})</h3>
                         <Link :href="route('quizzes.questions.create', quiz.id)" class="rounded-xl bg-indigo-600 px-3.5 py-1.5 text-sm font-medium text-white hover:bg-indigo-700">
-                            + Tambah Soal
+                            Tambah Soal
                         </Link>
                     </div>
                     <div v-if="quiz.questions.length === 0" class="text-sm text-gray-500">Belum ada soal.</div>

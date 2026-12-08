@@ -46,7 +46,7 @@ const canCreateQuiz = computed(() => ['teacher', 'admin'].includes(page.props.au
                         </div>
                         <div class="mt-4 border-t border-gray-100 pt-3">
                             <Link :href="route('quizzes.show', quiz.id)" class="inline-block rounded-lg bg-indigo-50 px-3 py-1.5 text-sm font-medium text-indigo-600 hover:bg-indigo-100">
-                                Buka Kuis &rarr;
+                                Buka Kuis 
                             </Link>
                         </div>
                     </div>

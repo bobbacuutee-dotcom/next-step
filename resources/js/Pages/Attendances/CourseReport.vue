@@ -98,7 +98,7 @@ const statusLabel = (status) => {
                         Daftar Absensi
                     </Link>
                     <Link :href="route('courses.show', course.id)" class="text-sm font-medium text-indigo-600 hover:underline">
-                        &larr; Kembali ke Kursus
+                        Kembali ke Kursus
                     </Link>
                 </div>
             </div>

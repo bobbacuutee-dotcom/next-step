@@ -49,7 +49,7 @@ const canCreateAssignment = computed(() => role.value === 'teacher' || role.valu
                         </div>
                         <div class="mt-4 flex items-center justify-between border-t border-gray-100 pt-3">
                             <Link :href="route('assignments.show', assignment.id)" class="rounded-lg bg-indigo-50 px-3 py-1.5 text-sm font-medium text-indigo-600 hover:bg-indigo-100">
-                                Buka Tugas &rarr;
+                                Buka Tugas
                             </Link>
                             <span v-if="isStudent && assignment.submissions?.length" class="rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800">
                                 Dikumpulkan
